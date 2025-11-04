@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Render CAPI Test</title></head>
+<body>
+<h1>RenderでCAPIテスト</h1>
+<label>金額:</label><input id="amount" value="1200"><br>
+<label>メール:</label><input id="email"><br>
+<button onclick="send()">購入テストを送る</button>
+<p id="result"></p>
+<script>
+async function send(){
+ const body={event_name:'Purchase',event_id:Date.now(),value:+document.getElementById('amount').value,
+ email:document.getElementById('email').value,event_source_url:location.href};
+ const res=await fetch('/capi/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await res.json();document.getElementById('result').textContent=j.ok?'OK:送信成功':'NG:'+j.error;
+}
+</script></body></html>
