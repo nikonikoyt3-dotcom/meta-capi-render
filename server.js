@@ -17,7 +17,7 @@ function sha256(value) {
 
 app.post('/capi/track', async (req, res) => {
   try {
-    const { event_name = 'Purchase', event_id, value, currency, email, phone } = req.body || {};
+    const { event_name = 'Lead', event_id, value, currency, email, phone } = req.body || {};
     const pixelId = process.env.META_PIXEL_ID;
     const token = process.env.META_ACCESS_TOKEN;
     const version = process.env.GRAPH_API_VERSION || 'v19.0';
